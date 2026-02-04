@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Valentine...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff0f5;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #8b008b;
+            background-image: url('https://images.unsplash.com/photo-1518817573172-697e5b39f538?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-blend-mode: lighten;
+        }
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+        }
+        .button {
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            transform: scale(1.05);
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #98fb98;
+            color: #8b008b;
+            position: absolute;
+        }
+        #message {
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #ff1493;
+            display: none;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <h1>Veux-tu être ma Valentine ?</h1>
+    <button id="yes" class="button" onclick="showMessage()">Oui</button>
+    <button id="no" class="button" onmouseover="moveButton()">Non</button>
+    <p id="message">Whouhooou RDV à 21h15 samedi prochain ❤️</p>
+
+    <script>
+        function moveButton() {
+            const noButton = document.getElementById('no');
+            const maxX = window.innerWidth - noButton.offsetWidth - 50;
+            const maxY = window.innerHeight - noButton.offsetHeight - 50;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            noButton.style.left = x + 'px';
+            noButton.style.top = y + 'px';
+        }
+
+        function showMessage() {
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('yes').style.display = 'none';
+            document.getElementById('no').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
